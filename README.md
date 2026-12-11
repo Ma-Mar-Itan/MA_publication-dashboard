@@ -44,10 +44,6 @@ Add `?check` to the address, e.g. `https://ma-mar-itan.github.io/MA_publication-
 - papers under consideration with no news for 60+ days (change `NUDGE_DAYS`), longest wait first;
 - what to fix in the sheet: missing dates, journals or themes, dates that can't be read, and statuses the page doesn't recognise.
 
-## Photo
-
-Add a square photo named `photo.jpg` next to `index.html` and it replaces the initials circle.
-
 ## Preview on your computer
 
 Run `python -m http.server` in this folder and open http://localhost:8000.
