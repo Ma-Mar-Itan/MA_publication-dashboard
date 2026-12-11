@@ -1,42 +1,53 @@
-# Publications dashboard
+# Research pipeline
 
-A one-page dashboard of papers, co-authors and research themes. It's plain HTML with no build step, and it runs on GitHub Pages.
+A one-page site showing Mahmoud Arayssi's papers by publication stage, with co-authors and research themes. It's plain HTML with no build step, served by GitHub Pages from `main`, and built to read well on a phone.
 
-## Put it online
-
-1. Create a new repository on GitHub (for example `publications`).
-2. Upload `index.html` and `papers.csv` (**Add file → Upload files**), then commit.
-3. Go to **Settings → Pages**, set **Source** to *Deploy from a branch*, choose `main` and `/ (root)`, and save.
-4. After about a minute the site is live at `https://<your-username>.github.io/publications/`.
+**The site is public.** Keep editor and reviewer comments, and anything else private, out of the Google Sheet: anyone with the sheet's link can read every tab.
 
 ## Update papers
 
-Edit `papers.csv`, either in GitHub's editor (pencil icon) or by uploading a new file with the same name. The page always reads the latest version, so a normal refresh shows the change.
+The page reads the papers from a Google Sheet every time someone opens it. To update the site, edit the sheet; there is nothing to do on GitHub.
+
+- The sheet must stay shared as **Anyone with the link: Viewer** (never Editor, because the link is visible in the page's code).
+- The page reads the **first tab**. Row 1 holds the column names below; one paper per row.
+- To use a different sheet, change `DATA_URL` near the top of the `<script>` in `index.html`. Set it to `''` to read `papers.csv` from the repository instead.
 
 | Column | What to put |
 |---|---|
-| `id` | Any number |
-| `title` | Paper title (keep the quotes if it contains a comma) |
-| `authors` | Surnames separated by `;`, e.g. `Arayssi; Itani; Yassine` |
-| `journal` | Journal name |
-| `submission_id` | Manuscript number from the journal (optional; shown under "Details" with a Copy button) |
-| `theme` | e.g. ESG, Banking, Gender, Energy, Markets, Governance (new themes get a colour automatically) |
-| `status` | `Submitted`, `With editor`, `Under review`, `Revise and resubmit`, `Accepted`, `Rejected`, `Withdrawn`, `Can't confirm` (or `Published`). Add a round like `Under review R1` to show an R1 badge. |
-| `submitted` | Submission date, `DD/MM/YYYY` or `YYYY-MM-DD` (optional) |
-| `last_update` | Date of the latest news from the journal, same formats (optional) |
-| `comments` | Editor's note or decision letter summary (optional; shown under "Editor note") |
-| `link` | URL to the paper or submission page (optional; makes the title clickable) |
+| `ID` | Any number, different for each paper |
+| `Title` | Paper title |
+| `Authors` | Surnames separated by `;`, e.g. `Arayssi; Itani; Yassine` (commas also work) |
+| `Theme` | e.g. ESG, Banking, Gender, Energy, Markets, Governance. Leave empty if not decided yet |
+| `Journal` | Journal name. Leave empty for papers not yet submitted |
+| `Status` | One of the statuses below. Add a round such as `Review and resubmit R1` to show an R1 badge |
+| `Submitted` | Submission date, `DD/MM/YYYY` |
+| `Last update` | Date of the latest news from the journal, `DD/MM/YYYY` (optional) |
+| `Link` | Optional URL to the paper (SSRN, DOI, journal page). It makes the title clickable |
 
-Active papers (Submitted, With editor, Under review, Revise and resubmit) with no news for 60 days get a "No news in N days" flag. Change `NUDGE_DAYS` in `index.html` to adjust. `Can't confirm` papers are never flagged and are left out of the acceptance rate.
+Other columns (for example `Submission Link` or `Due`) are ignored by the page, so they are safe for your own use, but they are still readable by anyone with the sheet's link.
 
-When saving from Excel, choose **CSV UTF-8** so accents and apostrophes survive (the page can also read the older Windows format).
+Statuses, in pipeline order:
 
-Once some papers are `Accepted` or `Rejected`, the fourth headline number switches to the acceptance rate.
+| Group | Statuses (other wordings that are understood) |
+|---|---|
+| Drafts | `Working paper`, `Not submitted` |
+| Under consideration | `Submitted`, `Technical check`, `With editor`, `Under review` ("Sent for peer review"), `Revise and resubmit` ("Review and resubmit", "Minor revisions", "Major revisions") |
+| Decided | `Accepted`, `Published`, `Rejected` |
+| Outside the pipeline | `Retired` (dropped before it was submitted), `Withdrawn` (taken back from a journal), `Can't confirm` |
+
+Papers outside the pipeline are listed with the others, with a grey label, but are not counted in any stage.
+
+## Check the data (private)
+
+Add `?check` to the address, e.g. `https://ma-mar-itan.github.io/MA_publication-dashboard/?check`, to see a box that only appears with `?check` and lists:
+
+- papers under consideration with no news for 60+ days (change `NUDGE_DAYS`), longest wait first;
+- what to fix in the sheet: missing dates, journals or themes, dates that can't be read, and statuses the page doesn't recognise.
+
+## Photo
+
+Add a square photo named `photo.jpg` next to `index.html` and it replaces the initials circle.
 
 ## Preview on your computer
 
-If you double-click `index.html`, the browser blocks it from reading the CSV, so the page asks you to choose the file instead. To see the page as it will look online, run `python3 -m http.server` in the folder and open http://localhost:8000.
-
-## Customise
-
-At the top of the `<script>` in `index.html` are `OWNER` (your surname, which is left out of the co-author network), `OWNER_INITIALS`, and the colours for statuses and themes.
+Run `python -m http.server` in this folder and open http://localhost:8000.
